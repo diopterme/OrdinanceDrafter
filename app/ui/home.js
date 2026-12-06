@@ -38,12 +38,15 @@ function hitList(r) {
   const name = st.home.asked;
   const say = !r.total ? `찾은 조례가 없습니다: 「${name}」. 새로 만드는 조례면 아래를 누르세요.`
     : r.total > r.hits.length ? `${r.total}건 중 앞 ${r.hits.length}건입니다. 지역 이름을 함께 적으면 줄어듭니다.` : `${r.total}건이 있습니다. 고르세요.`;
-  return h('div.hits', {},
-    h('p.say', {}, say),
-    r.hits.map((x) => h('button.hit', { type: 'button', onclick: (e) => { e.currentTarget.disabled = true; load({ seq: x.seq }); } },
-      h('b', {}, x.title), h('small', {}, [x.area, x.kind, x.number, x.date ? `공포 ${dotted(x.date) || x.date}` : null].filter(Boolean).join(' · ')))),
-    r.total ? h('p.say', {}, '목록에 없으면 새로 만드는 조례입니다.') : null,
-    btn('new', `「${name}」 새로 만들기(제정)`, () => act('new', { name }), { class: 'wide' }));
+  // 새로 만들기는 목록 밖에 둔다. 목록이 길어 굴려도 늘 보이게.
+  return [
+    h('p.say.hitsay', {}, say),
+    r.hits.length ? h('div.hits', {}, r.hits.map((x) => h('button.hit', { type: 'button', onclick: (e) => { e.currentTarget.disabled = true; load({ seq: x.seq }); } },
+      h('b', {}, x.title), h('small', {}, [x.area, x.kind, x.number, x.date ? `공포 ${dotted(x.date) || x.date}` : null].filter(Boolean).join(' · '))))) : null,
+    h('div.newrow', {},
+      r.total ? h('p.say', {}, '목록에 없으면 새로 만드는 조례입니다.') : null,
+      btn('new', `「${name}」 새로 만들기(제정)`, () => act('new', { name }), { class: 'wide' })),
+  ];
 }
 
 async function importText() {
