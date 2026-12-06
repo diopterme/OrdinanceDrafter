@@ -36,12 +36,7 @@
 
 ## 설치
 
-[Releases](https://github.com/diopterme/OrdinanceDrafter/releases/latest)에서 최신 설치 파일을 받으세요.
-
-| 파일 | 쓰는 곳 |
-| --- | --- |
-| `OrdinanceDrafter_<버전>_x64-setup.exe` | 보통은 이것을 받습니다. 내 계정에만 설치되어 관리자 권한이 없어도 됩니다. |
-| `OrdinanceDrafter_<버전>_x64_ko-KR.msi` | 전산 담당자가 여러 PC에 한꺼번에 배포할 때 씁니다. |
+[Releases](https://github.com/diopterme/OrdinanceDrafter/releases/latest)에서 `OrdinanceDrafter_<버전>_x64-setup.exe`를 받아 실행하세요. 내 계정에만 설치되어 관리자 권한이 없어도 됩니다.
 
 - 코드 서명을 하지 않아서 "Windows의 PC 보호" 창이 뜹니다. **추가 정보**를 누르고 **실행**을 누르세요.
 - 화면은 Windows에 들어 있는 WebView2로 그립니다. Windows 10ㆍ11에는 대부분 이미 있습니다. 없는 PC에서는 설치할 때 인터넷으로 받습니다.
