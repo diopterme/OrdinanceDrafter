@@ -303,9 +303,8 @@ impl Session {
             (total, hits) = web::search(rest).map_err(|e| e.to_string())?;
         }
         match hits.as_slice() {
-            [] => Err(format!(
-                "찾은 조례ㆍ규칙이 없습니다: 「{name}」. 낱말을 줄이거나 텍스트 파일로 넣어 주세요"
-            )),
+            // 없으면 빈 목록: 화면이 이 이름으로 새로 만들기(제정)를 보인다.
+            [] => Ok(hit_list(0, &[])),
             [one] => self.fetch_seq(&one.seq),
             _ => Ok(hit_list(total, &hits)),
         }

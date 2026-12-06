@@ -1,4 +1,4 @@
-// 시작 화면(① 1번): 이름으로 찾기 | 텍스트 파일 넣기ㆍ새로 만들기, 아래 하던 작업.
+// 시작 화면(① 1번): 이름 적기(찾으면 고치기, 없으면 새로 만들기) | 텍스트 파일 넣기, 아래 하던 작업.
 import { call, pick } from './bridge.js';
 import { h, icon, btn, dotted } from './dom.js';
 import { st, act, toast, render } from './app.js';
@@ -18,6 +18,7 @@ function kinds(k) {
 async function find(input, button) {
   button.disabled = true;
   button.querySelector('span').textContent = '찾는 중…';
+  st.home.asked = input.value.trim();
   await load({ name: input.value });
 }
 
@@ -34,10 +35,15 @@ async function load(args) {
 }
 
 function hitList(r) {
+  const name = st.home.asked;
+  const say = !r.total ? `찾은 조례가 없습니다: 「${name}」. 새로 만드는 조례면 아래를 누르세요.`
+    : r.total > r.hits.length ? `${r.total}건 중 앞 ${r.hits.length}건입니다. 지역 이름을 함께 적으면 줄어듭니다.` : `${r.total}건이 있습니다. 고르세요.`;
   return h('div.hits', {},
-    h('p.say', {}, r.total > r.hits.length ? `${r.total}건 중 앞 ${r.hits.length}건입니다. 지역 이름을 함께 적으면 줄어듭니다.` : `${r.total}건이 있습니다. 고르세요.`),
+    h('p.say', {}, say),
     r.hits.map((x) => h('button.hit', { type: 'button', onclick: (e) => { e.currentTarget.disabled = true; load({ seq: x.seq }); } },
-      h('b', {}, x.title), h('small', {}, [x.area, x.kind, x.number, x.date ? `공포 ${dotted(x.date) || x.date}` : null].filter(Boolean).join(' · ')))));
+      h('b', {}, x.title), h('small', {}, [x.area, x.kind, x.number, x.date ? `공포 ${dotted(x.date) || x.date}` : null].filter(Boolean).join(' · ')))),
+    r.total ? h('p.say', {}, '목록에 없으면 새로 만드는 조례입니다.') : null,
+    btn('new', `「${name}」 새로 만들기(제정)`, () => act('new', { name }), { class: 'wide' }));
 }
 
 async function importText() {
@@ -76,15 +82,6 @@ function foundCard(f) {
     } }, '시작'));
 }
 
-function newCard() {
-  if (!st.home.newing) {
-    return btn('new', '새로 만들기(제정)', () => { st.home.newing = true; render(); document.querySelector('#newname')?.focus(); }, { class: 'wide' });
-  }
-  const input = h('input', { id: 'newname', placeholder: '예: ○○군 청년 기본 조례', onkeydown: (e) => { if (e.key === 'Enter') go(); } });
-  const go = () => act('new', { name: input.value });
-  return h('div.newbox', {}, h('label', { for: 'newname' }, '새 조례 이름'), input, h('div.row', {}, h('button.b.p', { onclick: go }, '시작'), h('button.b', { onclick: () => { st.home.newing = false; render(); } }, '취소')));
-}
-
 export function renderHome() {
   const input = h('input', { id: 'findname', placeholder: '예: ○○군 노인건강증진비 지원 조례', value: st.home.query || '', oninput: (e) => (st.home.query = e.target.value) });
   const findBtn = btn('search', '찾기', () => find(input, findBtn), { class: 'p' });
@@ -94,15 +91,14 @@ export function renderHome() {
     h('header.hhead', {}, h('h1', {}, '조례안 생성기'), h('p', {}, '현행 조례를 불러와 고치면 개정문ㆍ대비표ㆍ입법예고문ㆍ의안을 한글 파일로 만들어 줍니다.')),
     h('div.hgrid', {},
       h('section.card', {},
-        h('h2', {}, '조례 이름으로 찾기'),
-        h('p.say', {}, '국가법령정보센터에서 현행 조례를 받아 옵니다. 이름 일부만 적으면 찾은 목록에서 고릅니다.'),
+        h('h2', {}, '조례 이름 적기'),
+        h('p.say', {}, '있는 조례면 국가법령정보센터에서 현행을 받아 와 고칩니다. 없는 조례면 그 이름으로 새로 만듭니다(제정). 이름 일부만 적으면 찾은 목록에서 고릅니다.'),
         h('div.row', {}, input, findBtn),
         st.home.found ? foundCard(st.home.found) : st.home.hits ? hitList(st.home.hits) : null),
       h('section.card.side', {},
         h('h2', {}, '다른 방법'),
         btn('file', '텍스트 파일 넣기', importText, { class: 'wide' }),
-        h('p.say', {}, '인터넷이 안 될 때: 자치법규정보시스템에서 조례를 열고 「저장 → 텍스트」로 받은 파일을 넣습니다.'),
-        newCard())),
+        h('p.say', {}, '인터넷이 안 될 때: 자치법규정보시스템에서 조례를 열고 「저장 → 텍스트」로 받은 파일을 넣습니다.'))),
     h('section.card.recent', {},
       h('h2', {}, '하던 작업'),
       recent.length ? h('div.rlist', {}, recent.map((r) => h('button.ri', { type: 'button', title: r.path, onclick: () => act('open', { path: r.path }) }, icon('file'), h('b', {}, r.name), h('small', {}, r.path))))
