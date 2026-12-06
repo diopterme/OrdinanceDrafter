@@ -10,12 +10,13 @@
 
 <p align="center">
   <a href="https://github.com/diopterme/OrdinanceDrafter/releases/latest"><img src="https://img.shields.io/github/v/release/diopterme/OrdinanceDrafter?include_prereleases" alt="최신 버전"></a>
-  <img src="https://img.shields.io/badge/platform-Windows%2010%2F11-lightgrey" alt="Windows 10/11">
+  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey" alt="Windows | macOS">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT 라이선스"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/diopterme/OrdinanceDrafter/releases/latest"><img src="https://img.shields.io/badge/다운로드-Windows%2010%2F11-0078d4?style=for-the-badge" alt="Windows 다운로드"></a>
+  <a href="https://github.com/diopterme/OrdinanceDrafter/releases/latest"><img src="https://img.shields.io/badge/다운로드-macOS%20(M1%20이후)-000000?style=for-the-badge" alt="macOS 다운로드"></a>
 </p>
 
 시ㆍ군ㆍ구 담당자와 의회 사무국이 쓰려고 만든 프로그램입니다. 개정문, 대비표, 부칙은 법제처 「법제업무편람」에 맞춰 씁니다.
@@ -36,9 +37,14 @@
 
 ## 설치
 
-[Releases](https://github.com/diopterme/OrdinanceDrafter/releases/latest)에서 `OrdinanceDrafter_<버전>_x64-setup.exe`를 받아 실행하세요. 내 계정에만 설치되어 관리자 권한이 없어도 됩니다.
+[Releases](https://github.com/diopterme/OrdinanceDrafter/releases/latest)에서 최신 설치 파일을 받으세요.
 
-- 코드 서명을 하지 않아서 "Windows의 PC 보호" 창이 뜹니다. **추가 정보**를 누르고 **실행**을 누르세요.
+| 운영체제 | 파일 | 설치 |
+| --- | --- | --- |
+| Windows 10ㆍ11 (64비트) | `OrdinanceDrafter_<버전>_x64-setup.exe` | 받아 실행합니다. 내 계정에만 설치되어 관리자 권한이 없어도 됩니다. |
+| macOS (M1 이후) | `OrdinanceDrafter_<버전>_aarch64.dmg` | 열어서 응용 프로그램 폴더로 끌어 놓습니다. 애플 서명ㆍ공증을 받았습니다. |
+
+- Windows 설치 파일은 코드 서명을 하지 않아서 "Windows의 PC 보호" 창이 뜹니다. **추가 정보**를 누르고 **실행**을 누르세요.
 - 화면은 Windows에 들어 있는 WebView2로 그립니다. Windows 10ㆍ11에는 대부분 이미 있습니다. 없는 PC에서는 설치할 때 인터넷으로 받습니다.
 - 회사 PC에 설치하기 전에 기관의 프로그램 설치 규정을 확인하세요.
 
@@ -83,7 +89,7 @@ cargo run -p ordinance-app --release
 | --- | --- |
 | 시험 | `cargo test --workspace` |
 | 견본 한글 파일 출력 (`sample/hwpx_out/`) | `cargo run -p ordinance-hwpx --example export_samples` |
-| Windows 설치 파일 (`target/release/bundle/`) | `cargo install tauri-cli` 뒤 `app` 폴더에서 `cargo tauri build` |
+| 설치 파일 (`target/release/bundle/`) | `cargo install tauri-cli` 뒤 `app` 폴더에서 `cargo tauri build` |
 
 폴더 구성:
 
