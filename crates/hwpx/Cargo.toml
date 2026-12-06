@@ -1,0 +1,13 @@
+[package]
+name = "ordinance-hwpx"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ordinance-core = { path = "../core" }
+regex = "1"
+roxmltree = "0.20"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+regex = "1"

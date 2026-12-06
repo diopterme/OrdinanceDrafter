@@ -1,0 +1,15 @@
+[package]
+name = "ordinance-spell"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ordinance-core = { path = "../core" }
+candle-core = "0.9.2"
+candle-nn = "0.9.2"
+tokenizers = { version = "0.22.2", default-features = false, features = ["fancy-regex"] }
+crc32fast = "1"
+sha2 = "0.10"
+ureq = { version = "3", features = ["platform-verifier"] }
+regex = "1"
+serde_json = "1"

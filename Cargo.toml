@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/hwpx", "crates/spell", "app"]
+
+# 맞춤법 교정기(candle)는 최적화 없이 돌리면 칸 하나에 수십 초 걸린다. 화면을 debug로 띄워도 쓸 만하게 의존 크레이트와 맞춤법 크레이트만 최적화한다.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.dev.package.ordinance-spell]
+opt-level = 3

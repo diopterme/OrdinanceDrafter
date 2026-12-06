@@ -1,0 +1,122 @@
+        <div class="listTop v3"> 
+         <!-- left --> 
+         <div class="left"> 
+          <p class="total">총 <span>4</span>건</p> 
+          <!-- checkbox --> 
+          <div class="checkboxWrap"> 
+           <div class="checkbox"> 
+            <input type="checkbox" id="bestOrdin" onchange="setFrm('checkbox',this.id);" /> 
+            <label for="bestOrdin">우수조례</label> 
+           </div> 
+           <div class="checkbox"> 
+            <input type="checkbox" id="delegated" onchange="setFrm('checkbox',this.id);" /> 
+            <label for="delegated">위임자치법규</label> 
+           </div> 
+          </div> 
+          <!--// checkbox --> 
+          <!-- sort --> 
+          <div class="sort tNone"> 
+           <select title="정렬 개수" id="outmax" onchange="setFrm('select',this.id);"> <option selected="selected" value="15">15행</option> <option value="30">30행</option> <option value="60">60행</option> <option value="90">90행</option> <option value="120">120행</option> <option value="150">150행</option> </select> 
+           <button type="button" class="btn" onclick="$('#scFrm').submit()">적용</button> 
+          </div> 
+          <!--// sort --> 
+         </div> 
+         <!--// left --> 
+         <!-- right --> 
+         <div class="right"> 
+          <!-- dropDown --> 
+          <div class="dropDown or1"> 
+           <button type="button" class="btnBotPop" onclick="fLsSeHstShow(this, 2);return false;">조회이력</button> 
+           <div class="mPop" pop-title="조회이력"> 
+            <div class="inner"> 
+             <div> 
+              <!-- 조회이력 영역 --> 
+              <ul class="list01" id="lawHistoryList"></ul> 
+              <button type="button" class="btnDelAll" onclick="removeAutoAllLawHistory(this); return false;">전체삭제</button> 
+             </div> 
+            </div> 
+           </div> 
+          </div> 
+          <!--// dropDown --> 
+          <div class="mSorting or2"> 
+           <select id="mSorting" title="리스트 정렬 구분"> <option value="">검색결과 정렬</option> </select> 
+           <button id="btn_mSorting" type="button" class="btnOrder" disabled="" onclick="setSelSort(this.className,$('#mSorting').val()); $('#scFrm').submit();">정렬</button> 
+          </div> 
+          <div class="btnArea or3"> 
+           <button type="button" class="btnBotPop">버튼선택</button> 
+           <!-- mPop --> 
+           <div class="mPop" pop-title="선택하세요"> 
+            <!-- inner --> 
+            <div class="inner"> 
+             <button class="btn btnWhite" title="저장 타입 선택" data-save-type="listSaveLayer" type="button" onclick="commonListSave(this, 'ordinSc.do', 4); return false;"><img alt="목록 저장" src="/LSW/assets/images/viewer/ico0104.svg" />저장</button> 
+            </div> 
+           </div> 
+          </div> 
+         </div> 
+         <!--// right --> 
+        </div> 
+        <!--// listTop --> 
+        <!-- listTable --> 
+        <div class="listTable"> 
+         <table> 
+          <caption>
+           법규명 리스트
+          </caption> 
+          <colgroup> 
+           <col style="width:7%;" /> 
+           <col style="width:220px;" /> 
+           <col style="width:auto" /> 
+           <col style="width:130px;" /> 
+           <col span="2" style="width:140px;" /> 
+           <col style="width:180px;" /> 
+          </colgroup> 
+          <thead> 
+           <tr> 
+            <th scope="col">번호</th> 
+            <th scope="col" data-seq="60">자치단체 <button type="button" class="btnToggle " onclick="setSelSort(this.className,'60'); $('#scFrm').submit();"></button> </th> 
+            <th scope="col" data-seq="10">법규명 <button type="button" class="btnToggle " onclick="setSelSort(this.className,'10'); $('#scFrm').submit();"></button> </th> 
+            <th scope="col" data-seq="90">종류 <button type="button" class="btnToggle " onclick="setSelSort(this.className,'90'); $('#scFrm').submit();"></button> </th> 
+            <th scope="col" data-seq="30">공포번호 <button type="button" class="btnToggle " onclick="setSelSort(this.className,'30'); $('#scFrm').submit();"></button> </th> 
+            <th scope="col" data-seq="20">공포일자 <button type="button" class="btnToggle " onclick="setSelSort(this.className,'20'); $('#scFrm').submit();"></button> </th> 
+            <th scope="col" data-seq="100">제정·개정구분 <button type="button" class="btnToggle " onclick="setSelSort(this.className,'100'); $('#scFrm').submit();"></button> </th> 
+           </tr> 
+          </thead> 
+          <tbody> 
+           <tr> 
+            <td class="tNone">1</td> 
+            <td class="mBot">경상북도 봉화군</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="ordinInfPop('1992585','ELIS','0','Y'); return false;"> 봉화군 <strong class="tbl_tx_type">노인</strong><strong class="tbl_tx_type">건강</strong><strong class="tbl_tx_type"><strong class="tbl_tx_type">증진</strong>비</strong> <strong class="tbl_tx_type">지원</strong> <strong class="tbl_tx_type">조례</strong> </a> </td> 
+            <td class="mTop">조례</td> 
+            <td class="mTop">제3495호</td> 
+            <td><span class="mBlock">공포</span>2024. 12. 16.</td> 
+            <td>제정</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">2</td> 
+            <td class="mBot">경상북도 봉화군</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="ordinInfPop('2015439','ELIS','0','Y'); return false;"> 봉화군 <strong class="tbl_tx_type">노인</strong><strong class="tbl_tx_type">건강</strong><strong class="tbl_tx_type"><strong class="tbl_tx_type">증진</strong>비</strong> <strong class="tbl_tx_type">지원</strong> <strong class="tbl_tx_type">조례</strong> 규칙 </a> </td> 
+            <td class="mTop">규칙</td> 
+            <td class="mTop">제1480호</td> 
+            <td><span class="mBlock">공포</span>2024. 12. 16.</td> 
+            <td>제정</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">3</td> 
+            <td class="mBot">경상북도 영주시</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="ordinInfPop('1749779','ELIS','0','Y'); return false;"> 영주시 <strong class="tbl_tx_type">노인</strong><strong class="tbl_tx_type">건강</strong><strong class="tbl_tx_type"><strong class="tbl_tx_type">증진</strong>비</strong> <strong class="tbl_tx_type">지원</strong> <strong class="tbl_tx_type">조례</strong> </a> </td> 
+            <td class="mTop">조례</td> 
+            <td class="mTop">제1446호</td> 
+            <td><span class="mBlock">공포</span>2022. 11. 18.</td> 
+            <td>전부개정</td> 
+           </tr> 
+           <tr> 
+            <td class="tNone">4</td> 
+            <td class="mBot">전북특별자치도 정읍시</td> 
+            <td class="tit"> <a href="javascript:void(0);" onclick="ordinInfPop('2182983','ELIS','0','Y'); return false;"> 정읍시 <strong class="tbl_tx_type">노인</strong> <strong class="tbl_tx_type">건강</strong><strong class="tbl_tx_type"><strong class="tbl_tx_type">증진</strong>비</strong> <strong class="tbl_tx_type">지원</strong> <strong class="tbl_tx_type">조례</strong> </a> </td> 
+            <td class="mTop">조례</td> 
+            <td class="mTop">제2377호</td> 
+            <td><span class="mBlock">공포</span>2026. 11. 6.</td> 
+            <td>제정</td> 
+           </tr> 
+          </tbody> 
+         </table> 

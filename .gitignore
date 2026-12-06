@@ -1,0 +1,12 @@
+/target
+/dist
+/notes/
+/.tools/
+/.claude/
+/sample/hwpx_out/
+.DS_Store
+/app/gen/schemas/
+/release/
+/sample/
+/CLAUDE.md
+/.backup/

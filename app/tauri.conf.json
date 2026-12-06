@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "조례안 생성기",
+  "identifier": "kr.ordinance.drafter",
+  "version": "0.1.0",
+  "build": { "frontendDist": "ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "조례안 생성기", "width": 1400, "height": 880, "minWidth": 1000, "minHeight": 640 }],
+    "security": { "csp": null }
+  },
+  "bundle": { "active": true, "targets": "all", "icon": ["icons/icon.png", "icons/icon.ico"],
+    "windows": { "wix": { "language": "ko-KR" }, "nsis": { "languages": ["Korean"] } } }
+}

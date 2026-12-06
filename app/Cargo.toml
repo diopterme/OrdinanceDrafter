@@ -1,0 +1,20 @@
+[package]
+name = "ordinance-app"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "ordinance-app"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+ordinance-core = { path = "../crates/core" }
+ordinance-hwpx = { path = "../crates/hwpx" }
+ordinance-spell = { path = "../crates/spell" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
