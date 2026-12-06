@@ -9,6 +9,7 @@
     "windows": [{ "title": "조례안 생성기", "width": 1400, "height": 880, "minWidth": 1000, "minHeight": 640 }],
     "security": { "csp": null }
   },
-  "bundle": { "active": true, "targets": "all", "icon": ["icons/icon.png", "icons/icon.ico"],
-    "windows": { "wix": { "language": "ko-KR" }, "nsis": { "languages": ["Korean"] } } }
+  "bundle": { "active": true, "targets": "all", "icon": ["icons/icon.png", "icons/icon.ico", "icons/icon.icns"],
+    "windows": { "wix": { "language": "ko-KR" }, "nsis": { "languages": ["Korean"] } },
+    "macOS": { "files": { "Resources/icon.icns": "icons/icon.icns" } } }
 }
