@@ -33,39 +33,6 @@ fn doc_of(a: &Value) -> Result<&str, String> {
         .ok_or_else(|| format!("모르는 서류: {d}"))
 }
 
-const ISSUES: &str = "https://github.com/diopterme/OrdinanceDrafter/issues/new";
-const FEEDBACK_MAIL: &str = "diopterme@gmail.com";
-
-/// 의견 보내기: GitHub 글쓰기나 메일 프로그램을 판과 운영체제를 채워 연다.
-/// 화면이 주소를 주지 않는다(정해 둔 두 곳 밖은 열지 않는다).
-fn feedback(a: &Value) -> Res {
-    open_external(Path::new(&feedback_url(arg_str(a, "to")?)?))?;
-    Ok(Value::Null)
-}
-
-fn feedback_url(to: &str) -> Result<String, String> {
-    let title = format!("[조례안 생성기 {}] ", env!("CARGO_PKG_VERSION"));
-    let body = format!(
-        "- 판: {} {}\n- 무엇을 하다가:\n- 어떻게 됐는지:\n- 있었으면 하는 기능:\n",
-        env!("CARGO_PKG_VERSION"),
-        std::env::consts::OS
-    );
-    let enc = ordinance_core::import::web::encode;
-    match to {
-        "github" => Ok(format!(
-            "{ISSUES}?title={}&body={}",
-            enc(&title),
-            enc(&body)
-        )),
-        "mail" => Ok(format!(
-            "mailto:{FEEDBACK_MAIL}?subject={}&body={}",
-            enc(&title),
-            enc(&body)
-        )),
-        _ => Err(format!("모르는 곳: {to}")),
-    }
-}
-
 impl Session {
     /// 이 모듈 명령이면 Some.
     pub(crate) fn docs_call(&mut self, cmd: &str, a: &Value) -> Option<Res> {
@@ -94,7 +61,6 @@ impl Session {
             "open_made" => self.open_made(a),
             "part_name" => self.part_name(a),
             "part_make" => self.part_make(a),
-            "feedback" => feedback(a),
             _ => return None,
         };
         Some(r)
@@ -205,21 +171,5 @@ impl Session {
         }
         open_external(&p)?;
         Ok(Value::Null)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::feedback_url;
-
-    #[test]
-    fn feedback_opens_only_our_two_places_with_version_filled() {
-        let gh = feedback_url("github").unwrap();
-        assert!(
-            gh.starts_with("https://github.com/diopterme/OrdinanceDrafter/issues/new?title=%5B")
-        );
-        assert!(gh.contains(env!("CARGO_PKG_VERSION")) && !gh.contains(' ') && !gh.contains('\n'));
-        assert!(feedback_url("mail").unwrap().starts_with("mailto:"));
-        assert!(feedback_url("https://evil.example").is_err());
     }
 }

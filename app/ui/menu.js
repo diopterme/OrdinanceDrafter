@@ -1,6 +1,6 @@
 // 창 맨 위 메뉴 줄(⑥ 1번): 파일ㆍ편집ㆍ보기ㆍ검토ㆍ도움말. 「설정」은 파일 메뉴 안.
 import { h, dlg, keep } from './dom.js';
-import { pick, call } from './bridge.js';
+import { pick } from './bridge.js';
 import { st, act, render, goHome, save, quitApp, setShowCur, setCurLine, toast, WORK_NAME } from './app.js';
 import { editCmd, INSERTS, openFind, enterText, lineChoices } from './editor.js';
 import { savePart } from './docs.js';
@@ -71,7 +71,7 @@ function menus() {
     ],
     도움말: [
       ['단축키 모음', keysDialog],
-      ['의견 보내기…', aboutDialog],
+      ['의견 보내기…', feedbackDialog],
       '-',
       ['이 프로그램은', aboutDialog],
     ],
@@ -207,14 +207,41 @@ function keysDialog() {
     h('table.keys', {}, KEYS.map(([n, k]) => h('tr', {}, h('td', {}, n), h('td', {}, h('kbd', {}, k))))));
 }
 
+const MAIL = 'diopterme@gmail.com';
+const ISSUES = 'https://github.com/diopterme/OrdinanceDrafter/issues';
+
 function aboutDialog() {
-  const tell = (to) => call('feedback', { to }).catch(toast);
   dialog('이 프로그램은',
-    h('p', {}, h('b', {}, '조례안 생성기'), ` ${st.version ?? ''} 시험판`),
-    h('p.say', {}, '현행 조례를 불러와 고치면 입법예고 공고문ㆍ조례안ㆍ대비표ㆍ의안을 한글 파일로 만듭니다.'),
-    h('p', {}, '아직 다듬는 중입니다. 안 되는 곳이나 있었으면 하는 기능이 있으면 알려 주세요.'),
-    h('div.row', {},
-      h('button.b', { type: 'button', onclick: () => tell('github') }, 'GitHub에 글 남기기'),
-      h('button.b', { type: 'button', onclick: () => tell('mail') }, '메일 보내기')),
-    h('p.say', {}, 'Diopterme ㆍ www.diopter.me'));
+    h('div.about', {},
+      h('img', { src: 'icon.svg', width: 72, height: 72, alt: '' }),
+      h('div', {},
+        h('p.aname', {}, '조례안 생성기'),
+        h('p.say', {}, `판 ${st.version ?? ''} (시험판)`))),
+    h('p', {}, '현행 조례를 고치면 입법예고 공고문ㆍ조례안ㆍ신구조문대비표ㆍ의안을 한글 파일로 만들어 주는 프로그램입니다.'),
+    h('table.keys', {},
+      h('tr', {}, h('td', {}, '만든 이'), h('td', {}, 'Diopterme')),
+      h('tr', {}, h('td', {}, '홈페이지'), h('td', {}, 'www.diopter.me')),
+      h('tr', {}, h('td', {}, '메일'), h('td', {}, MAIL)),
+      h('tr', {}, h('td', {}, '소스 코드'), h('td', {}, 'github.com/diopterme/OrdinanceDrafter')),
+      h('tr', {}, h('td', {}, '라이선스'), h('td', {}, 'MIT (무료로 쓰고 고치고 나눌 수 있습니다)')),
+      h('tr', {}, h('td', {}, '맞춤법 교정기'), h('td', {}, 'dadeum-gec-base, CC BY-SA 4.0'))),
+    h('p.say', {}, '© 2026 Diopterme'));
+}
+
+// 의견은 주소만 보여 주고 복사하게 한다(메일 프로그램ㆍ브라우저를 열지 않는다).
+function feedbackDialog() {
+  const line = (name, text) => {
+    const box = h('input.addr', { value: text, readOnly: true, onfocus: (e) => e.target.select() });
+    const copy = async () => {
+      box.select();
+      const ok = await navigator.clipboard?.writeText(text).then(() => true, () => false) || document.execCommand('copy');
+      toast(ok ? `${name} 주소를 복사했습니다` : '복사하지 못했습니다. 주소를 골라 Ctrl+C로 복사하세요.');
+    };
+    return h('div.addrline', {}, h('span', {}, name), box, h('button.b', { type: 'button', onclick: copy }, '복사'));
+  };
+  dialog('의견 보내기',
+    h('p', {}, '안 되는 곳이나 있었으면 하는 기능을 아래 두 곳 중 편한 곳으로 보내 주세요.'),
+    line('메일', MAIL),
+    line('GitHub', ISSUES),
+    h('p.say', {}, `판 번호(${st.version ?? ''})와 Windowsㆍmac 중 무엇을 쓰는지 같이 적어 주시면 빨리 찾습니다.`));
 }
